@@ -275,6 +275,11 @@ run "separate_autoscaler_policies_and_evictor_settings" {
     condition     = anytrue([for s in helm_release.castai_evictor[0].set : s.name == "evictorEnabled" && s.value == "true"])
     error_message = "Managed mode should pass evictorEnabled from evictor_settings.enabled"
   }
+
+  assert {
+    condition     = !anytrue([for s in helm_release.castai_evictor[0].set : s.name == "replicaCount"])
+    error_message = "Enabled evictor should use the chart default replicaCount"
+  }
 }
 
 run "null_autoscaler_and_evictor_settings" {
@@ -293,6 +298,11 @@ run "null_autoscaler_and_evictor_settings" {
   assert {
     condition     = anytrue([for s in helm_release.castai_evictor[0].set : s.name == "evictorEnabled" && s.value == "false"])
     error_message = "Null evictor settings should pass evictorEnabled=false"
+  }
+
+  assert {
+    condition     = !anytrue([for s in helm_release.castai_evictor[0].set : s.name == "replicaCount"])
+    error_message = "Unset evictor settings should use the chart default replicaCount"
   }
 }
 
@@ -313,6 +323,11 @@ run "explicitly_disabled_evictor" {
   assert {
     condition     = anytrue([for s in helm_release.castai_evictor[0].set : s.name == "evictorEnabled" && s.value == "false"])
     error_message = "Explicit false should pass evictorEnabled=false"
+  }
+
+  assert {
+    condition     = anytrue([for s in helm_release.castai_evictor[0].set : s.name == "replicaCount" && s.value == "0"])
+    error_message = "Disabled evictor should set replicaCount=0"
   }
 }
 

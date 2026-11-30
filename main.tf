@@ -773,15 +773,17 @@ resource "helm_release" "castai_evictor" {
   set = concat(
     [
       {
-        name  = "replicaCount"
-        value = "0"
-      },
-      {
         name  = "castai-evictor-ext.enabled"
         value = "false"
       },
     ],
     local.evictor_enabled_set,
+    try(var.evictor_settings.enabled, null) == false ? [
+      {
+        name  = "replicaCount"
+        value = "0"
+      }
+    ] : [],
     local.set_pod_labels,
     local.set_components_sets,
   )
@@ -789,7 +791,7 @@ resource "helm_release" "castai_evictor" {
   depends_on = [helm_release.castai_agent]
 
   lifecycle {
-    ignore_changes = [set, version]
+    ignore_changes = [version]
   }
 }
 

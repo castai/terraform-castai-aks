@@ -152,15 +152,17 @@ locals {
     ) : concat(
     [
       {
-        name  = "replicaCount"
-        value = "0"
-      },
-      {
         name  = "castai-evictor-ext.enabled"
         value = "true"
       },
     ],
     local.evictor_enabled_set,
+    try(var.evictor_settings.enabled, null) == false ? [
+      {
+        name  = "replicaCount"
+        value = "0"
+      },
+    ] : [],
     local.set_pod_labels,
     local.set_components_sets,
   )) : merge(s, { name = "autoscaler.castai-evictor.${s.name}" })]
