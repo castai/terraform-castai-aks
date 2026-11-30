@@ -778,7 +778,7 @@ resource "helm_release" "castai_evictor" {
       },
     ],
     local.evictor_enabled_set,
-    try(var.evictor_settings.enabled, null) == false ? [
+    local.evictor_enabled == false ? [
       {
         name  = "replicaCount"
         value = "0"
@@ -822,7 +822,7 @@ resource "helm_release" "castai_evictor_self_managed" {
       },
     ],
     local.evictor_enabled_set,
-    try(var.evictor_settings.enabled, null) == false ? [
+    local.evictor_enabled == false ? [
       {
         name  = "replicaCount"
         value = "0"

@@ -301,8 +301,8 @@ run "null_autoscaler_and_evictor_settings" {
   }
 
   assert {
-    condition     = !anytrue([for s in helm_release.castai_evictor[0].set : s.name == "replicaCount"])
-    error_message = "Unset evictor settings should use the chart default replicaCount"
+    condition     = anytrue([for s in helm_release.castai_evictor[0].set : s.name == "replicaCount" && s.value == "0"])
+    error_message = "Unset evictor settings should set replicaCount=0"
   }
 }
 

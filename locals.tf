@@ -141,7 +141,7 @@ locals {
       },
     ],
     local.evictor_enabled_set,
-    try(var.evictor_settings.enabled, null) == false ? [
+    local.evictor_enabled == false ? [
       {
         name  = "replicaCount"
         value = "0"
@@ -157,7 +157,7 @@ locals {
       },
     ],
     local.evictor_enabled_set,
-    try(var.evictor_settings.enabled, null) == false ? [
+    local.evictor_enabled == false ? [
       {
         name  = "replicaCount"
         value = "0"
