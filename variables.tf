@@ -23,6 +23,12 @@ variable "kvisor_grpc_addr" {
   default     = "kvisor.prod-master.cast.ai:443" // If your cluster is in the EU region, update the grpcAddr to: https://kvisor.prod-eu.cast.ai:443
 }
 
+variable "castai_helm_repository" {
+  type        = string
+  description = "Helm repository used when installing Cast AI Helm charts. Configurable to allow overriding the default with a different mirror."
+  default     = "https://castai.github.io/helm-charts"
+}
+
 variable "kvisor_controller_extra_args" {
   type        = map(string)
   description = "⚠️ DEPRECATED: use kvisor_values instead (see example: https://github.com/castai/terraform-provider-castai/tree/master/examples/aks/aks_cluster_with_security/castai.tf ). Extra arguments for the kvisor controller. Kvisor v2 dropped the deprecated security flags (image-scan-enabled, image-scan-memory-limit, image-concurrent-scans, image-private-registry-pull-secret, kube-bench-enabled, kube-linter-enabled, kube-bench-cloud-provider); do not pass them, the controller will fail to start."

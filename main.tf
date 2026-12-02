@@ -557,7 +557,7 @@ resource "helm_release" "castai_umbrella_cast_managed" {
   name             = "castai"
   namespace        = "castai-agent"
   create_namespace = true
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai"
 
   timeout = 600
@@ -587,7 +587,7 @@ resource "helm_release" "castai_umbrella_self_managed" {
   name             = "castai"
   namespace        = "castai-agent"
   create_namespace = true
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai"
 
   timeout = 600
@@ -616,7 +616,7 @@ resource "helm_release" "castai_agent" {
   count = local.install_standalone_charts ? 1 : 0
 
   name             = "castai-agent"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-agent"
   namespace        = "castai-agent"
   create_namespace = true
@@ -664,7 +664,7 @@ resource "helm_release" "castai_cluster_controller" {
   count = local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "cluster-controller"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-cluster-controller"
   namespace        = "castai-agent"
   create_namespace = true
@@ -701,7 +701,7 @@ resource "helm_release" "castai_cluster_controller_self_managed" {
   count = local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "cluster-controller"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-cluster-controller"
   namespace        = "castai-agent"
   create_namespace = true
@@ -765,7 +765,7 @@ resource "helm_release" "castai_evictor" {
   count = local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "castai-evictor"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-evictor"
   namespace        = "castai-agent"
   create_namespace = true
@@ -805,7 +805,7 @@ resource "helm_release" "castai_evictor_self_managed" {
   count = local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "castai-evictor"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-evictor"
   namespace        = "castai-agent"
   create_namespace = true
@@ -851,7 +851,7 @@ resource "helm_release" "castai_evictor_ext" {
   count = local.install_standalone_charts ? 1 : 0
 
   name             = "castai-evictor-ext"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-evictor-ext"
   namespace        = "castai-agent"
   create_namespace = false
@@ -873,7 +873,7 @@ resource "helm_release" "castai_pod_pinner" {
   count = local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "castai-pod-pinner"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-pod-pinner"
   namespace        = "castai-agent"
   create_namespace = true
@@ -911,7 +911,7 @@ resource "helm_release" "castai_pod_pinner_self_managed" {
   count = local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "castai-pod-pinner"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-pod-pinner"
   namespace        = "castai-agent"
   create_namespace = true
@@ -957,7 +957,7 @@ resource "helm_release" "castai_spot_handler" {
   count = local.install_standalone_charts ? 1 : 0
 
   name             = "castai-spot-handler"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-spot-handler"
   namespace        = "castai-agent"
   create_namespace = true
@@ -992,7 +992,7 @@ resource "helm_release" "castai_kvisor" {
   count = var.install_security_agent && local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "castai-kvisor"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-kvisor"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1024,7 +1024,7 @@ resource "helm_release" "castai_kvisor_self_managed" {
   count = var.install_security_agent && local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "castai-kvisor"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-kvisor"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1055,7 +1055,7 @@ resource "helm_release" "castai_workload_autoscaler" {
   count = var.install_workload_autoscaler && local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "castai-workload-autoscaler"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-workload-autoscaler"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1092,7 +1092,7 @@ resource "helm_release" "castai_workload_autoscaler_self_managed" {
   count = var.install_workload_autoscaler && local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "castai-workload-autoscaler"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-workload-autoscaler"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1128,7 +1128,7 @@ resource "helm_release" "castai_workload_autoscaler_exporter" {
   count = var.install_workload_autoscaler_exporter && local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "castai-workload-autoscaler-exporter"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-workload-autoscaler-exporter"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1164,7 +1164,7 @@ resource "helm_release" "castai_workload_autoscaler_exporter_self_managed" {
   count = var.install_workload_autoscaler_exporter && local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "castai-workload-autoscaler-exporter"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-workload-autoscaler-exporter"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1199,7 +1199,7 @@ resource "helm_release" "castai_pod_mutator" {
   count = var.install_pod_mutator && local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "castai-pod-mutator"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-pod-mutator"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1231,7 +1231,7 @@ resource "helm_release" "castai_pod_mutator_self_managed" {
   count = var.install_pod_mutator && local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "castai-pod-mutator"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-pod-mutator"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1357,7 +1357,7 @@ resource "helm_release" "castai_ai_optimizer_proxy" {
   count = var.install_ai_optimizer && local.install_standalone_charts && !var.self_managed ? 1 : 0
 
   name             = "castai-ai-optimizer-proxy"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-ai-optimizer-proxy"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1392,7 +1392,7 @@ resource "helm_release" "castai_ai_optimizer_proxy_self_managed" {
   count = var.install_ai_optimizer && local.install_standalone_charts && var.self_managed ? 1 : 0
 
   name             = "castai-ai-optimizer-proxy"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-ai-optimizer-proxy"
   namespace        = "castai-agent"
   create_namespace = true
@@ -1423,7 +1423,7 @@ resource "helm_release" "castai_live" {
   count = var.install_live && local.install_standalone_charts ? 1 : 0
 
   name             = "castai-live"
-  repository       = "https://castai.github.io/helm-charts"
+  repository       = var.castai_helm_repository
   chart            = "castai-live"
   namespace        = "castai-agent"
   create_namespace = true
