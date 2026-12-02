@@ -635,8 +635,25 @@ module "castai-aks-cluster" {
 * Evictor is managed independently by `castai_evictor` and can be configured without setting `autoscaler_settings`
 * `empty_nodes_delay` is a duration string, for example `"300s"`, instead of `empty_nodes.delay_seconds`
 * Other autoscaler policy fields retain their previous structure
-* All optional policy fields of the [`castai_evictor`](https://registry.terraform.io/providers/castai/castai/latest/docs/resources/evictor) resource are supported in `evictor_settings`, including `pricing_model` (a one-element list)
+* All optional policy fields of the [`castai_evictor`](https://registry.terraform.io/providers/castai/castai/latest/docs/resources/evictor) resource are supported in `evictor_settings`
 * `evictorEnabled` defaults to `false` when `evictor_settings` is null or `enabled` is unset. Set `evictor_settings.enabled = true` to allow evictions. When the evictor is disabled, the module sets `replicaCount = 0`
+
+Migrating from 17.x.x to 18.x.x
+-------------------------------
+
+The module does not enable the Evictor by default. It cannot require `evictor_settings`, because the input is optional and defaults to `null`. You must make a conscious decision to enable the Evictor:
+
+```hcl
+evictor_settings = {
+  enabled = true
+}
+```
+
+If `evictor_settings` is `null` or `enabled` is unset, the module sets `evictorEnabled = false` and `replicaCount = 0`. The Evictor pod does not run. Existing installs that do not set `evictor_settings.enabled` now run the Evictor with 0 replicas.
+
+In cast-managed mode, Terraform sets the initial chart values. The CAST AI console owns later chart changes.
+
+In self-managed mode, Terraform manages the chart values and the version.
 
 # Examples 
 
