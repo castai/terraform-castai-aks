@@ -448,3 +448,9 @@ variable "umbrella_enabled" {
     error_message = "When setting umbrella_enabled=true, you must also have set workload_autoscaler_keep_crds=true and APPLIED THAT CHANGE SEPARATELY FIRST!"
   }
 }
+
+variable "umbrella_version" {
+  type        = string
+  description = "Version of Cast AI Umbrella Helm chart to use. If not specified, the latest version will be used."
+  default     = null
+}
