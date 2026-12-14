@@ -179,6 +179,11 @@ variable "workload_scaling_policies" {
     - jvm.auto_instrument (bool) — when true, JMX exporter is automatically injected
       into pods where a JVM runtime is detected.
     - jvm.memory.optimization (bool) — enables JVM heap-size optimization.
+
+    Scope (per-scope-value recommendations):
+    - scope.preset (string) — scope preset, e.g. "SCOPE_PRESET_INSTANCE_TYPE" (one recommendation group
+      per node instance type). Requires workload-autoscaler >= 1.11.0 and the scoped recommendations
+      feature to be enabled.
   EOT
   default     = {}
 }

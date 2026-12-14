@@ -513,6 +513,13 @@ resource "castai_workload_scaling_policy" "this" {
     }
   }
 
+  dynamic "scope" {
+    for_each = try([each.value.scope], [])
+    content {
+      preset = scope.value.preset
+    }
+  }
+
   depends_on = [
     helm_release.castai_workload_autoscaler,
     helm_release.castai_workload_autoscaler_self_managed,

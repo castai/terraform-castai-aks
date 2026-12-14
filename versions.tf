@@ -12,7 +12,7 @@ terraform {
     }
     castai = {
       source  = "castai/castai"
-      version = ">= 9.25.0"
+      version = ">= 9.30.0"
     }
     helm = {
       source  = "hashicorp/helm"
