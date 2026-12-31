@@ -127,6 +127,17 @@ variable "node_configurations" {
   default     = {}
 }
 
+variable "set_default_node_configuration" {
+  type        = bool
+  description = "Set the default node configuration to what is provided via default_node_configuration or default_node_configuration_name. Setting this to false on an existing installation removes the default node configuration."
+  default     = true
+
+  validation {
+    condition     = var.set_default_node_configuration || ((var.default_node_configuration == null ? "" : var.default_node_configuration) == "" && (var.default_node_configuration_name == null ? "" : var.default_node_configuration_name) == "")
+    error_message = "default_node_configuration and default_node_configuration_name must be empty when set_default_node_configuration is false."
+  }
+}
+
 variable "default_node_configuration" {
   type        = string
   description = "ID of the default node configuration"
@@ -137,6 +148,11 @@ variable "default_node_configuration_name" {
   type        = string
   description = "Name of the default node configuration"
   default     = ""
+
+  validation {
+    condition     = (var.default_node_configuration_name == null ? "" : var.default_node_configuration_name) == "" || try(contains(keys(var.node_configurations), (var.default_node_configuration_name == null ? "" : var.default_node_configuration_name)), false)
+    error_message = "default_node_configuration_name must match a key in node_configurations."
+  }
 }
 
 variable "node_templates" {

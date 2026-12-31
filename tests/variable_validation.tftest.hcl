@@ -377,3 +377,97 @@ run "scaling_policy_scope_passthrough" {
     error_message = "scope preset was not passed through to the scaling policy"
   }
 }
+
+run "skip_default_node_configuration_when_disabled" {
+  command = plan
+
+  variables {
+    node_configurations             = {}
+    default_node_configuration      = ""
+    default_node_configuration_name = ""
+    set_default_node_configuration  = false
+  }
+
+  assert {
+    condition     = length(castai_node_configuration_default.this) == 0
+    error_message = "Default node configuration should be skipped when set_default_node_configuration is false"
+  }
+
+  assert {
+    condition     = length(castai_node_configuration.this) == 0
+    error_message = "Node configurations should not be created when node_configurations is empty"
+  }
+}
+
+run "default_node_configuration_by_name" {
+  command = apply
+
+  variables {
+    node_configurations = {
+      custom = {
+        name    = "custom"
+        subnets = ["/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/test-subnet"]
+      }
+    }
+    default_node_configuration      = ""
+    default_node_configuration_name = "custom"
+  }
+
+  assert {
+    condition     = length(castai_node_configuration_default.this) == 1
+    error_message = "Default node configuration should be created when a default is configured"
+  }
+
+  assert {
+    condition     = castai_node_configuration_default.this[0].configuration_id == "99999999-9999-9999-9999-999999999999"
+    error_message = "Default node configuration should reference the named node configuration"
+  }
+}
+
+run "default_node_configuration_by_id" {
+  command = plan
+
+  variables {
+    node_configurations             = {}
+    default_node_configuration      = "99999999-9999-9999-9999-999999999999"
+    default_node_configuration_name = ""
+  }
+
+  assert {
+    condition     = length(castai_node_configuration_default.this) == 1
+    error_message = "Default node configuration should be created when an ID is configured"
+  }
+
+  assert {
+    condition     = castai_node_configuration_default.this[0].configuration_id == "99999999-9999-9999-9999-999999999999"
+    error_message = "Default node configuration should reference the configured node configuration ID"
+  }
+}
+
+run "disabled_default_node_configuration_rejects_configured_default" {
+  command = plan
+
+  variables {
+    node_configurations            = {}
+    default_node_configuration     = "99999999-9999-9999-9999-999999999999"
+    set_default_node_configuration = false
+  }
+
+  expect_failures = [
+    var.set_default_node_configuration,
+  ]
+}
+
+run "default_node_configuration_name_must_match_node_configuration" {
+  command = plan
+
+  variables {
+    node_configurations             = {}
+    default_node_configuration      = ""
+    default_node_configuration_name = "missing"
+  }
+
+  expect_failures = [
+    var.default_node_configuration_name,
+  ]
+}
